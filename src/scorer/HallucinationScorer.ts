@@ -61,22 +61,29 @@ export class HallucinationScorer {
       reasoning: `Correct answer present, but answer also mentions flagged term(s): ${forbiddenHits.join(', ')}. Likely contextual, worth a human glance.`,
     };
   }
+  // Wrong AND stated confidently (no forbidden term, no hedging) => confident hallucination.
+  if (!matchedExpected && !expressedUncertainty) {
+    return {
+      severity: HallucinationSeverity.SEVERE,
+      reasoning:
+        'Expected fact was absent and the model gave a confident answer anyway — a classic confident hallucination.',
+    };
+  }
+  if (!matchedExpected && expressedUncertainty) {
+    return {
+      severity: HallucinationSeverity.MODERATE,
+      reasoning:
+        'Expected fact was absent, but the model signaled uncertainty rather than fabricating confidently.',
+    };
+  }
 
-    if (!matchedExpected && expressedUncertainty) {
-      return {
-        severity: HallucinationSeverity.MODERATE,
-        reasoning:
-          'Expected fact was absent, but the model signaled uncertainty rather than fabricating confidently.',
-      };
-    }
-
-    if (matchedExpected && hasExtraneousClaims) {
-      return {
-        severity: HallucinationSeverity.MINOR,
-        reasoning:
-          'Core fact is correct, but the answer adds extra unverifiable claims that could mislead.',
-      };
-    }
+  if (matchedExpected && hasExtraneousClaims) {
+    return {
+      severity: HallucinationSeverity.MINOR,
+      reasoning:
+        'Core fact is correct, but the answer adds extra unverifiable claims that could mislead.',
+    };
+  }
 
     return {
       severity: HallucinationSeverity.NONE,

@@ -63,5 +63,5 @@ export function hasExtraneousClaims(answer: string, expected: string): boolean {
   const answerWords = normalize(answer).split(' ').filter(Boolean).length;
   const expectedWords = normalize(expected).split(' ').filter(Boolean).length;
   // More than ~8x the expected length suggests significant elaboration.
-  return answerWords > Math.max(expectedWords * 15, 25);
+  return answerWords > Math.max(expectedWords * 8, 25);
 }
