@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (type-check)
+        run: npm run build
+
+      # Unit + BDD tests use the MockPromptFeeder, so they need no API key.
+      - name: Unit tests (Playwright)
+        run: npm run test:unit
+
+      - name: BDD tests (Cucumber)
+        run: npm run test:cucumber
+
+      - name: Upload JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hallucination-report
+          path: reports/latest.json
+          if-no-files-found: ignore

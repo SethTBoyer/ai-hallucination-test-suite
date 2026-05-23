@@ -1,0 +1,44 @@
+{
+  "name": "ai-hallucination-test-suite",
+  "version": "1.0.0",
+  "description": "A professional AI hallucination detection and scoring test suite using Playwright, Cucumber, and TypeScript",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "test": "playwright test",
+    "test:unit": "playwright test tests/unit",
+    "test:e2e": "playwright test tests/e2e",
+    "test:cucumber": "cucumber-js",
+    "test:all": "npm run test:unit && npm run test:cucumber",
+    "demo": "ts-node examples/demo.ts",
+    "report": "playwright show-report",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write \"**/*.ts\""
+  },
+  "keywords": [
+    "ai-testing",
+    "llm",
+    "hallucination-detection",
+    "playwright",
+    "cucumber",
+    "qa-automation",
+    "typescript"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
